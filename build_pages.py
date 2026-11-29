@@ -724,7 +724,7 @@ FORMAT_PAGES = {
         "related": ["minidv-digital8", "vhs"],
     },
     "minidv-digital8": {
-        "title": "Оцифровка MiniDV и Digital8 в Новокузнецке",
+        "title": "Оцифровка MiniDV и Digital8 в Новокузнецке — перенос записей на флешку",
         "description": "Оцифровка MiniDV и Digital8 в Новокузнецке. Перенос видеозаписей с кассет MiniDV и Digital8 в цифровой формат. От 200 ₽ за час.",
         "h1": "Оцифровка MiniDV и Digital8 в Новокузнецке",
         "crumb": "MiniDV и Digital8",
