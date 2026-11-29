@@ -570,6 +570,7 @@ def page_shell(active_path, title, description, body, canonical_path, extra_head
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{description}">
 <link rel="stylesheet" href="/assets/css/site.css">
+<link rel="icon" href="/assets/images/logo.png" type="image/png">
 {extra_head}
 </head>
 <body>
