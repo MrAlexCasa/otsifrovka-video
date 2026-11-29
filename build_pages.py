@@ -76,7 +76,7 @@ def header_html(active_path):
 <a class="skip-link" href="#main-content">Перейти к содержанию</a>
 <header class="site-header">
   <div class="container site-header__inner">
-    <a href="/" class="site-logo">Оцифровка видеокассет<span>в Новокузнецке</span></a>
+   <a href="/" class="site-logo" style="display:flex;align-items:center;gap:12px;"><img src="/assets/images/logo.png" alt="Оцифровка видеокассет в Новокузнецке" style="height:48px;width:auto;border-radius:50%;"><span>Оцифровка видеокассет<span>в Новокузнецке</span></span></a>
     <nav class="main-nav" aria-label="Основная навигация">
       <ul class="main-nav__list">
         {nav_items}
