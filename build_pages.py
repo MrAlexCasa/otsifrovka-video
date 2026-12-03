@@ -566,6 +566,7 @@ def page_shell(active_path, title, description, body, canonical_path, extra_head
 <meta property="og:url" content="{canonical}">
 <meta property="og:site_name" content="{site_name}">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://otsifrovka-video.ru/assets/images/hero-cassettes.jpg">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{description}">
