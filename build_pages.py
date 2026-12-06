@@ -8,7 +8,6 @@
 Запуск: python3 build_pages.py
 """
 import os
-import re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
@@ -38,6 +37,7 @@ METRICA_CODE = """
     <noscript><div><img src="https://mc.yandex.ru/watch/112547201" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
     <!-- /Yandex.Metrika counter -->
 """
+
 # -------------------------------------------------------------------------
 # Структура страниц: slug -> (nav_label, <title> заголовок, meta description)
 # -------------------------------------------------------------------------
@@ -591,6 +591,27 @@ def page_shell(active_path, title, description, body, canonical_path, extra_head
 <meta name="twitter:description" content="{description}">
 <link rel="stylesheet" href="/assets/css/site.css">
 <link rel="icon" href="/assets/images/logo.png" type="image/png">
+<script type="application/ld+json">
+{{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Оцифровка видеокассет в Новокузнецке",
+  "image": "https://otsifrovka-video.ru/assets/images/logo.png",
+  "@id": "https://otsifrovka-video.ru",
+  "url": "https://otsifrovka-video.ru",
+  "telephone": "+7-953-065-06-79",
+  "priceRange": "200-400 RUB",
+  "address": {{
+    "@type": "PostalAddress",
+    "streetAddress": "ул. Кирова, 84",
+    "addressLocality": "Новокузнецк",
+    "addressRegion": "Кемеровская область",
+    "postalCode": "654000",
+    "addressCountry": "RU"
+  }},
+  "description": "Оцифровка видеокассет VHS, VHS-C, S-VHS, Hi8, Video8, MiniDV, Digital8 в Новокузнецке. Цена 200 рублей за час."
+}}
+</script>
 {metrica}
 {extra_head}
 </head>
@@ -614,6 +635,7 @@ def page_shell(active_path, title, description, body, canonical_path, extra_head
         footer=footer_html(),
     )
 
+
 def write_page(rel_path, html):
     """rel_path: '/vhs' -> vhs/index.html ; '/' -> index generated separately."""
     slug = rel_path.strip("/")
@@ -627,8 +649,6 @@ def write_page(rel_path, html):
 
 # =========================================================================
 # СТРАНИЦЫ УСЛУГ (форматы кассет)
-# Каждая страница содержит уникальный текст (H1/H2/H3), не повторяющийся
-# на других страницах, и отвечает на вопросы из ТЗ для конкретного формата.
 # =========================================================================
 FORMAT_PAGES = {
     "vhs": {
@@ -821,7 +841,7 @@ FORMAT_PAGES = {
     },
 }
 
-FORMAT_LABELS = dict(NAV_SERVICES)  # slug -> label
+FORMAT_LABELS = dict(NAV_SERVICES)
 
 
 def related_links_html(slugs, extra=None, heading="Смотрите также"):
@@ -1049,9 +1069,7 @@ def build_how_it_works_page():
 <section class="section section--shade">
   <div class="container">
     <h2>Почему сначала просмотр, а потом стоимость</h2>
-    <p>Продолжительность записи на разных кассетах отличается, поэтому точную стоимость невозможно назвать заранее — только после того, как кассета просмотрена и определена длительность видео. Это тот же принцип расчёта, что описан на странице <a href="/ceny/
-    
-    ">Цены</a>.</p>
+    <p>Продолжительность записи на разных кассетах отличается, поэтому точную стоимость невозможно назвать заранее — только после того, как кассета просмотрена и определена длительность видео. Это тот же принцип расчёта, что описан на странице <a href="/ceny/">Цены</a>.</p>
   </div>
 </section>
 
@@ -1167,10 +1185,28 @@ def build_contacts_page():
     write_page(active_path, html)
 
 
+# =========================================================================
+# ГЕНЕРАЦИЯ SITEMAP.XML
+# =========================================================================
+def build_sitemap():
+    pages = ["/", "/ceny", "/kak-eto-rabotaet", "/kontakty"] + ["/" + slug for slug in FORMAT_PAGES.keys()]
+    xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    for page in pages:
+        # Формируем правильный URL (с закрывающим слешем, кроме корня)
+        url = SITE_URL.rstrip("/") + ("/" if page == "/" else page + "/")
+        xml += f"  <url>\n    <loc>{url}</loc>\n  </url>\n"
+    xml += "</urlset>"
+    
+    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write(xml)
+    print("Written: sitemap.xml")
+
+
 if __name__ == "__main__":
     for slug, data in FORMAT_PAGES.items():
         build_format_page(slug, data)
     build_prices_page()
     build_how_it_works_page()
     build_contacts_page()
-    print("\nВсе подстраницы созданы.")
+    build_sitemap()  # Генерируем карту сайта
+    print("\nВсе подстраницы и карта сайта созданы.")
