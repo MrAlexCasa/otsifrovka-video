@@ -19,6 +19,25 @@ AVITO_URL = "https://www.avito.ru/novokuznetsk/predlozheniya_uslug/otsifrovka_vi
 OK_URL = "https://ok.ru/otsifrovka.noz1"
 ADDRESS = "г. Новокузнецк, Кемеровская обл. Кирова 84"
 
+METRICA_CODE = """
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript" >
+       (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+       m[i].l=1*new Date();
+       for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+       k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+       (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+       ym(112547201, "init", {
+            clickmap:true,
+            trackLinks:true,
+            accurateTrackBounce:true,
+            webvisor:true
+       });
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/112547201" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    <!-- /Yandex.Metrika counter -->
+"""
 # -------------------------------------------------------------------------
 # Структура страниц: slug -> (nav_label, <title> заголовок, meta description)
 # -------------------------------------------------------------------------
@@ -572,6 +591,7 @@ def page_shell(active_path, title, description, body, canonical_path, extra_head
 <meta name="twitter:description" content="{description}">
 <link rel="stylesheet" href="/assets/css/site.css">
 <link rel="icon" href="/assets/images/logo.png" type="image/png">
+{metrica}
 {extra_head}
 </head>
 <body>
@@ -587,12 +607,12 @@ def page_shell(active_path, title, description, body, canonical_path, extra_head
         description=description,
         canonical=canonical,
         site_name=SITE_NAME,
+        metrica=METRICA_CODE,
         extra_head=extra_head,
         header=header_html(active_path),
         body=body,
         footer=footer_html(),
     )
-
 
 def write_page(rel_path, html):
     """rel_path: '/vhs' -> vhs/index.html ; '/' -> index generated separately."""
