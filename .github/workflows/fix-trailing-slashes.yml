@@ -1,0 +1,33 @@
+name: Fix trailing slashes
+
+on:
+  workflow_dispatch:
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fix href trailing slashes
+        run: |
+          find . -name '*.html' -print0 | xargs -0 sed -i \
+            -e 's|href="/ceny"|href="/ceny/"|g' \
+            -e 's|href="/kak-eto-rabotaet"|href="/kak-eto-rabotaet/"|g' \
+            -e 's|href="/kontakty"|href="/kontakty/"|g' \
+            -e 's|href="/vhs"|href="/vhs/"|g' \
+            -e 's|href="/vhs-c"|href="/vhs-c/"|g' \
+            -e 's|href="/s-vhs"|href="/s-vhs/"|g' \
+            -e 's|href="/hi8-video8"|href="/hi8-video8/"|g' \
+            -e 's|href="/minidv-digital8"|href="/minidv-digital8/"|g' \
+            -e 's|href="/dvd-cd"|href="/dvd-cd/"|g'
+          find . -name '*.html' -print0 | xargs -0 sed -i -E 's|href="(/[a-z0-9-]+)//"|href="\1/"|g'
+
+      - name: Commit and push
+        run: |
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git add -A
+          git diff --staged --quiet || (git commit -m "SEO: trailing slashes on internal links" && git push)
